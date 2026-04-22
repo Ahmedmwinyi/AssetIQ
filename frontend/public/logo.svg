@@ -1,0 +1,60 @@
+<svg width="800" height="600" viewBox="0 0 800 600"
+     xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <linearGradient id="arrowGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff9800"/>
+      <stop offset="100%" stop-color="#ff5722"/>
+    </linearGradient>
+
+    <linearGradient id="globeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2196f3"/>
+      <stop offset="100%" stop-color="#0d47a1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Globe -->
+  <circle cx="400" cy="260" r="120" fill="url(#globeGrad)"/>
+  <ellipse cx="400" cy="260" rx="120" ry="40"
+           fill="none" stroke="#bbdefb" stroke-width="3"/>
+  <ellipse cx="400" cy="260" rx="60" ry="120"
+           fill="none" stroke="#bbdefb" stroke-width="3"/>
+
+  <!-- Bars -->
+  <rect x="300" y="240" width="25" height="60" fill="#ff9800"/>
+  <rect x="335" y="210" width="25" height="90" fill="#4caf50"/>
+  <rect x="370" y="180" width="25" height="120" fill="#2196f3"/>
+
+  <!-- Arrow -->
+  <path d="M260 300
+           C380 340, 500 300, 580 200
+           L560 200
+           L600 160
+           L640 200
+           L620 200
+           C520 340, 380 380, 260 330 Z"
+        fill="url(#arrowGrad)"/>
+
+  <!-- Gear -->
+  <circle cx="520" cy="330" r="50" fill="#cfd8dc"/>
+  <circle cx="520" cy="330" r="30" fill="#90a4ae"/>
+
+  <!-- Text -->
+  <text x="400" y="460"
+        font-size="56"
+        text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        fill="#0d47a1"
+        font-weight="bold">
+    Assets
+  </text>
+
+  <text x="400" y="510"
+        font-size="28"
+        text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        fill="#2e7d32">
+    Management System
+  </text>
+
+</svg>

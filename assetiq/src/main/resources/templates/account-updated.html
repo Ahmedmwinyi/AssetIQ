@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #6f42c1;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            color: #6f42c1;
+            margin: 0;
+            font-size: 28px;
+        }
+        .header .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .content {
+            margin: 20px 0;
+        }
+        .content p {
+            margin: 10px 0;
+        }
+        .info-box {
+            background-color: #f3e5f5;
+            border-left: 4px solid #6f42c1;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .info-box p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #6f42c1;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .cta-button:hover {
+            background-color: #5a32a3;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">👤</div>
+            <h1>Profile Updated</h1>
+        </div>
+
+        <div class="content">
+            <p>Hello <strong th:text="${userName}">User</strong>,</p>
+
+            <p>Your AssetIQ profile has been successfully updated.</p>
+
+            <div class="info-box">
+                <p><strong>Account Email:</strong> <span th:text="${userEmail}">email@example.com</span></p>
+                <p><strong>Update Time:</strong> <span th:text="${updatedAt}">2024-01-01 12:00:00</span></p>
+                <p style="margin-top: 10px; font-size: 12px; color: #666;">Please verify that all the information is correct.</p>
+            </div>
+
+            <h3>What Was Updated?</h3>
+            <p>Your account information has been modified. This may include:</p>
+            <ul>
+                <li>Personal information (name, contact details)</li>
+                <li>Department or role assignment</li>
+                <li>Profile settings</li>
+                <li>Account preferences</li>
+            </ul>
+
+            <p>If you notice any unauthorized changes, please contact our support team immediately.</p>
+
+            <p style="text-align: center; margin: 30px 0;">
+                <a th:href="${profileUrl}" class="cta-button">Review Your Profile</a>
+            </p>
+
+            <p>If you have any questions or need to make additional changes, please visit your profile settings page or contact support.</p>
+
+            <p>Best regards,<br>
+            <strong>The AssetIQ Team</strong></p>
+        </div>
+
+        <div class="footer">
+            <p>&copy; <span th:text="${currentYear}">2024</span> AssetIQ. All rights reserved.</p>
+            <p>This is an automated notification. Please do not reply to this email.</p>
+        </div>
+    </div>
+</body>
+</html>

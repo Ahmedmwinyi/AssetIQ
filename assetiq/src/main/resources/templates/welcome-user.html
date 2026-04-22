@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            color: #007bff;
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            margin: 20px 0;
+        }
+        .content p {
+            margin: 10px 0;
+        }
+        .credentials {
+            background-color: #e8f4f8;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .credentials p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        .credentials strong {
+            color: #007bff;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #666;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welcome to AssetIQ!</h1>
+            <p>Your Asset Management Solution</p>
+        </div>
+
+        <div class="content">
+            <p>Hello <strong th:text="${userName}">User</strong>,</p>
+
+            <p>Welcome to AssetIQ, the comprehensive asset management system for SUZA. We're excited to have you on board!</p>
+
+            <p>Your account has been successfully created and is ready to use. Below are your login credentials:</p>
+
+            <div class="credentials">
+                <p><strong>Email:</strong> <span th:text="${userEmail}">email@example.com</span></p>
+                th:if="${temporaryPassword != null and temporaryPassword != ''}"
+                    <p><strong>Temporary Password:</strong> <span th:text="${temporaryPassword}">temp-password</span></p>
+                    <p style="color: #d9534f; font-size: 12px;">⚠️ Please change this password immediately after your first login.</p>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin: 30px 0;">
+                <a th:href="${loginUrl}" class="cta-button">Login to AssetIQ</a>
+            </p>
+
+            <h3>What's Next?</h3>
+            <ul>
+                <li>Complete your profile information</li>
+                <li>Familiarize yourself with the dashboard</li>
+                <li>Review asset management features</li>
+                <li>Set up your preferences</li>
+            </ul>
+
+            <p>If you have any questions or need assistance, please don't hesitate to contact our support team. We're here to help!</p>
+
+            <p>Best regards,<br>
+            <strong>The AssetIQ Team</strong></p>
+        </div>
+
+        <div class="footer">
+            <p>&copy; <span th:text="${currentYear}">2024</span> AssetIQ. All rights reserved.</p>
+            <p>This email was sent to you because an account was created with this email address.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #17a2b8;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            color: #17a2b8;
+            margin: 0;
+            font-size: 28px;
+        }
+        .header .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .content {
+            margin: 20px 0;
+        }
+        .content p {
+            margin: 10px 0;
+        }
+        .login-details {
+            background-color: #e1f5fe;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .login-details p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        .login-details strong {
+            color: #017a9f;
+        }
+        .suspicious-box {
+            background-color: #ffe0e6;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            display: none;
+        }
+        .suspicious-box p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #721c24;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #17a2b8;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .cta-button:hover {
+            background-color: #138496;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">🔐</div>
+            <h1>Login Detected</h1>
+        </div>
+
+        <div class="content">
+            <p>Hello <strong th:text="${userName}">User</strong>,</p>
+
+            <p>We've detected a new login to your AssetIQ account. Here are the details:</p>
+
+            <div class="login-details">
+                <p><strong>Account:</strong> <span th:text="${userEmail}">email@example.com</span></p>
+                <p><strong>Login Time:</strong> <span th:text="${loginTime}">2024-01-01 12:00:00</span></p>
+                <p><strong>IP Address:</strong> <span th:text="${ipAddress}">192.168.1.1</span></p>
+            </div>
+
+            <p>If this login activity is familiar to you, you can safely ignore this message. If you did not authorize this access, please take immediate action:</p>
+
+            <h3>If This Wasn't You:</h3>
+            <ol>
+                <li>Change your password immediately</li>
+                <li>Review your account security settings</li>
+                <li>Contact our support team if you need assistance</li>
+            </ol>
+
+            <p style="text-align: center; margin: 30px 0;">
+                <a th:href="${accountSecurityUrl}" class="cta-button">Manage Account Security</a>
+            </p>
+
+            <h3>Security Tips:</h3>
+            <ul>
+                <li>Always use a strong, unique password</li>
+                <li>Don't share your login credentials with anyone</li>
+                <li>Enable two-factor authentication if available</li>
+                <li>Logout when using shared computers</li>
+            </ul>
+
+            <p>Best regards,<br>
+            <strong>The AssetIQ Security Team</strong></p>
+        </div>
+
+        <div class="footer">
+            <p>&copy; <span th:text="${currentYear}">2024</span> AssetIQ. All rights reserved.</p>
+            <p>This is an automated security notification. If you have concerns, contact support immediately.</p>
+        </div>
+    </div>
+</body>
+</html>
